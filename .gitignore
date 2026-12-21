@@ -1,0 +1,8 @@
+# passwords -- each lab keeps its own copy, never commit it
+wdCred.in
+cred.in.gz
+# build / runtime output
+Build/
+CtLogs/
+__pycache__/
+*.pyc

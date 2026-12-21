@@ -1,0 +1,108 @@
+# ---- Box & Experiment Information
+RPi_IP              = XXX.XXX.XXX.XXX
+Experiment_Name     = Angle_Press
+Box_Name            = PhotometryBox_2
+Subject_Name        = Rasmalai
+Daily_Water         = 3000
+Water_Minimum       = 75%
+TimeSyncFreq        = 24HR
+TimeSync_Time       = 06:00		# time of day (HH:MM) the Teensy clock is re-synced with NTP every day, defaults to Daily_Dat_File's time if unset
+Digest_Time         = 06:00		# time of day (HH:MM) the daily origin-calibration digest email is sent, defaults to Daily_Dat_File's time if unset
+Create_New_File     = True
+Daily_Dat_File      = 06:00
+
+# ---- Analog Settings
+Analog              = True
+Before_Buffer       = 1000
+
+# ---- Result File(s) Settings [Delete_Old_Results: Keeps last modified files]
+Get_Exp_Result      = False
+Result_Path         = 
+Remote_File_Exts    = *.dat, *.log
+Get_Analog_Results  = False		# True if you want analog input
+Delete_Old_Results  = False
+Output_Name_Freq    = 24HR
+
+# ---- Automated File Transfer Settings, transfers all files with exts "File_Exts", automatically
+# ---- converts found .h264 files to .mp4 if .h264 is specified in 'File_Exts'
+# ---- Finds files recursively in "Look_In_Paths", ignores files/dirs with names starting with an under_score (for ex: "_CtLogs")
+# ---- Run convertAndTransfer.py (python3) manually to transfer whenever you want
+Transfer_Enabled    = True
+Daily_Time          = 07:00
+Look_In_Paths       = /home/pi/AutoTrainerModular/, /home/pi/Desktop/Video/, /home/pi/AutoTrainerModular/Analog, /home/pi/AutoTrainerModular/_CtLogs/
+File_Exts           = dat, log, events, an, dirty, mp4, events, frames, h264, elog, gpio
+Transfer_only_subject_name = True    # if True, skip any file whose name doesn't start with Subject_Name (e.g. stale files from a previous subject left in the same folders)
+Specific_Dests      = True    # /Destination_In_Fs/Experiment_Name/Box_Name/Subject_Name/ | .dat, .log > ./ | .mp4, .frames, .events > ./Video/
+Delete_Moved        = True
+Keep_Latest         = True     # do not delete latest files corresponding to each ext
+Skip_Latest         = True     # do not move latest files corresponding to each ext
+Transfer_Log_Verbose = False   # True: log every rsync command; False: concise logging (recommended)
+Transfer_Log_Progress_Every = 100   # when concise logging, print progress every N files
+Compress_Old_Transfer_Logs = True  # compress older CtLogs/*.log files into .log.gz to save space
+Keep_Recent_Transfer_Logs = 3      # keep this many recent .log files uncompressed
+Nas_Ip              = XXX.XXX.XXX.XXX
+Nas_Creds           = /home/pi/.smbcredentials
+Destination_In_Fs   = path/on/your/NAS/
+Mountpoint          = /home/pi/Data/
+Remount             = True    # unmount and mount FS to Mountpoint to ensure Destination_In_Fs is the mounted path
+Logs_Dir            = CtLogs/
+
+# ---- Arduino Build & Termination Settings [Delete_Kill_All: Kills jobs & delete folders]
+Kill_OpCon          = False
+Reset_Teensy_Build  = True
+Delete_Kill_All     = False		# true if you want to delete all the code from the Pi at the end of an experiment
+
+# ---- Camera Settings [Run_Camera-> True, False, Only:Runs camera/transfer only]
+# ---- Gain: ShutterSpeed, ISO, WG1, WG2, AnGain, DiGain, Rotation, FPS, BitRate
+Run_Camera          = True
+Kill_Camera         = False
+Kill_Transfer       = False
+Use_Setup_Gain      = True
+Setup_Gain_Path     = /home/pi/OpConPiCamera/Video		 # Path to gain file
+
+Camera_1            = [XXX.XXX.XXX.XXX ; camInfoM.in]		# IP address of the Pi that has the camera. Filename should match the one in the folder
+Gain_1              = False
+
+Camera_2            = [XXX.XXX.XXX.XXX ; camInfoS.in]		# Slave camera (Pi4, second angle on the same box)
+Gain_2              = False
+
+# ---- Audio Recording Settings [Run_Microphone-> True, False, Only:Runs microphone only]
+Run_Microphone      = False
+Microphone_RPi_IP   = 140.247.178.60
+Audio_Setting_File  = audioInfo.in
+Kill_Microphone     = False
+
+# ---- RC Storage (Add_Experiment_Dir-> True: \Storage_Dir\Experiment_Name\..., Box: \Storage_Dir\Box_Name-Subject_Name\...)
+Rsync_OpCon         = True
+Storage_Dir         = 
+Rsync_Freq_Sec      = 300
+Add_Experiment_Dir  = Box
+Exclude_Exts        = *.pyc; *.in.gz
+Storage_Root        = 
+Storage_Host        = 
+
+# ---- User Information
+Name                = YourName
+Email               = your.email@example.com
+Enable_Email        = True
+
+# ---- RPI GPIO pin type
+GPIO_Pin_Type       = BCM
+
+# ---- Time Sync Server
+NTPServer           = pool.ntp.org
+
+# ---- RPi Login and Watchdog Email Information
+# RPi_Pass/WD_Email/WD_Pass moved to wdCred.in (gitignored -- see README.md
+# Tag 012 / CHANGELOG.md). Everything else here is non-secret and stays
+# tracked normally.
+Cred_File           = cred.in.gz
+RPi_ID              = pi
+# ---- Gmail relay, disabled 2026-10-26: watchdog/error mail now goes to the
+# ---- lab's local SMTP server instead. Kept here for easy rollback.
+# WD_SMTP             = smtp.gmail.com
+# WD_SMTP_Port        = 465
+# WD_SSL              = True
+WD_SMTP             = XXX.XXX.XXX.XXX
+WD_SMTP_Port        = 2525
+WD_SSL              = False

@@ -1,0 +1,53 @@
+# ---- Camera Settings [Recording_Mode-> B:Buffer, C:Continuous, F:Full continuous (whole session, no quiet-chunk deletion)]
+RPi_IP            = XXX.XXX.XXX.XXX
+Camera_Type       = Slave
+Recording_Mode    = B
+WebCam_Preview    = True
+Camera_Resolution = (640, 480)
+Camera_FPS        = 90
+Camera_Rotation   = 0
+Camera_Bitrate    = 3000000
+Camera_Pin        = 21
+Camera_Format     = h264
+Stream_Port       = 9000
+Lens_Position     = 1.0
+# Chunk_Period: size (in MILLISECONDS) of each split file in Recording_Mode
+# C or F. 30000 = 30 second chunks. Only used in C/F mode -- has no effect
+# in B (Buffer) mode. Defaults to 10000 (10s) if left out entirely.
+Chunk_Period      = 30000
+# Session_Pin is not used by PiCamMain_picamera2.py. Commented out rather
+# than deleted in case it's wanted again later.
+# Session_Pin 	    = 20
+
+# Which script RemoteJobSubmission.py launches for this camera's RPi. This
+# Pi (Bookworm, no legacy picamera library available) needs the
+# picamera2/gpiod-based rewrite; PiCamMain.py (legacy picamera) can't even
+# import there. Leave this setting out of camInfoM.in (or any other
+# camInfoX.in) to keep using PiCamMain.py as before -- opt-in per camera.
+Camera_Script     = PiCamMain_picamera2.py
+
+
+# ---- Recording Schedule [U: User Set, T: Training Schedule]
+Record_Schedule   = T
+Record_Start      = [(1, 0), (5, 0), (9, 0), (13, 0), (17,  1), (21, 0)]
+Record_Stop       = [(1, 30), (5, 30), (9, 30), (13, 30), (17, 31), (21, 30)]
+Teensy_Alarm_File = SetInitialAlarms.h
+
+# ---- Transfer Schedule [U: User Set, T: Outside Training, False: Do Not Transfer]
+Transfer_Schedule = T
+Transfer_Start    = [(11, 45)]
+Transfer_Stop     = [(18, 0)]
+
+# ---- Conversion Setting [Output_Format-> mp4, mkv, Output_Size-> C: Compressed, O: original]
+Convert_Video = True
+Output_Format = mp4
+Output_Size   = O
+
+# ---- Video Files Transfer Information [Only change Storage_Video_Dir]
+Storage_Video_Dir = /home/pi/Desktop/Video/
+RPi_Video_Dir     = /home/pi/Desktop/Video/
+Protocol          = rsync
+Transfer_Ext      = *.frames; *.events
+Log_File_Dir      = /home/pi/rsynclog.txt
+Storage_Root      = 
+Storage_Host      = 
